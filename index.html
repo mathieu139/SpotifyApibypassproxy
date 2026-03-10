@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spotify App</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- écran de verrouillage -->
+    <div id="lock-screen">
+        <div class="lock-box">
+            <h2>Entrer le code à 6 chiffres</h2>
+            <input type="password" id="lock-code" maxlength="6" placeholder="••••••">
+            <button id="lock-submit" class="btn">Valider</button>
+            <p id="lock-error" class="error"></p>
+        </div>
+    </div>
+
+    <div class="container">
+        <h1>🎵 Spotify App</h1>
+        
+        <!-- Section Chargement -->
+        <div id="login-section">
+            <p>Connexion à Spotify...</p>
+        </div>
+
+        <!-- Section Profile -->
+        <div id="profile-section" class="hidden">
+            <div id="profile">
+                <img id="profile-image" src="" alt="Profile">
+                <h2 id="profile-name"></h2>
+                <p id="profile-email"></p>
+            </div>
+
+            <h3>🎧 Vos Top Titres</h3>
+            <ul id="top-tracks"></ul>
+
+            <h3>🎤 Vos Top Artistes</h3>
+            <ul id="top-artists"></ul>
+
+            <h3>🔍 Rechercher</h3>
+            <div class="search-box">
+                <input type="text" id="search-input" placeholder="Rechercher un titre...">
+                <button id="search-btn" class="btn">Rechercher</button>
+            </div>
+            <ul id="search-results"></ul>
+        </div>
+
+        <!-- Lecteur fixe en bas -->
+        <div id="player" class="hidden">
+            <div id="player-info">
+                <img id="player-cover" src="" alt="Cover">
+                <div id="player-track">
+                    <div id="player-name">Aucun titre</div>
+                    <div id="player-artist"></div>
+                </div>
+            </div>
+            <div id="player-controls">
+                <button id="prev-btn" class="control-btn">⏮</button>
+                <button id="play-btn" class="control-btn play">▶</button>
+                <button id="next-btn" class="control-btn">⏭</button>
+            </div>
+            <div id="player-progress">
+                <span id="current-time">0:00</span>
+                <input type="range" id="progress-bar" min="0" max="100" value="0">
+                <span id="total-time">0:00</span>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://sdk.scdn.co/spotify-player.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
